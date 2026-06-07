@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вопросы: C#, базы данных, архитектура</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <h1>База вопросов: C#, базы данных, архитектура</h1>
+          <div class="meta">Поиск, фильтры, карточки ответов и режим собеседования на 20 вопросов.</div>
+        </div>
+        <nav class="tabs" aria-label="Режимы">
+          <button id="bankTab" class="tab active" type="button">База вопросов</button>
+          <button id="interviewTab" class="tab" type="button">Собеседование</button>
+          <button id="theoryTab" class="tab" type="button">Теория</button>
+        </nav>
+        <div class="counter"><span id="shownCount">0</span> / <span id="totalCount">0</span></div>
+      </div>
+
+      <div class="filters" id="bankFilters">
+        <input id="search" type="search" placeholder="Поиск по вопросу, ответу или тегу" autocomplete="off" />
+        <fieldset id="topic" class="check-group">
+          <legend>Темы</legend>
+          <label><input type="checkbox" value="C#" /> C#</label>
+          <label><input type="checkbox" value="Базы данных" /> Базы данных</label>
+          <label><input type="checkbox" value="Архитектура" /> Архитектура</label>
+          <label><input type="checkbox" value="Паттерны проектирования" /> Паттерны</label>
+        </fieldset>
+        <fieldset id="level" class="check-group">
+          <legend>Уровни</legend>
+          <label><input type="checkbox" value="Junior" /> Junior</label>
+          <label><input type="checkbox" value="Middle" /> Middle</label>
+          <label><input type="checkbox" value="Senior" /> Senior</label>
+        </fieldset>
+        <fieldset id="questionType" class="check-group">
+          <legend>Типы</legend>
+          <label><input type="checkbox" value="Теория" /> Теория</label>
+          <label><input type="checkbox" value="SQL задача" /> SQL</label>
+          <label><input type="checkbox" value="Что выведет код" /> Код</label>
+        </fieldset>
+        <fieldset id="hasCode" class="check-group">
+          <legend>Код</legend>
+          <label><input type="checkbox" value="yes" /> С кодом</label>
+          <label><input type="checkbox" value="no" /> Без кода</label>
+        </fieldset>
+      </div>
+
+      <div class="filters hidden" id="interviewFilters">
+        <input id="interviewSearch" type="search" placeholder="Поиск для собеседования" autocomplete="off" />
+        <fieldset id="interviewTopic" class="check-group">
+          <legend>Темы</legend>
+          <label><input type="checkbox" value="C#" /> C#</label>
+          <label><input type="checkbox" value="Базы данных" /> Базы данных</label>
+          <label><input type="checkbox" value="Архитектура" /> Архитектура</label>
+          <label><input type="checkbox" value="Паттерны проектирования" /> Паттерны</label>
+        </fieldset>
+        <fieldset id="interviewLevel" class="check-group">
+          <legend>Уровни</legend>
+          <label><input type="checkbox" value="Junior" /> Junior</label>
+          <label><input type="checkbox" value="Middle" /> Middle</label>
+          <label><input type="checkbox" value="Senior" /> Senior</label>
+        </fieldset>
+        <fieldset id="interviewQuestionType" class="check-group">
+          <legend>Типы</legend>
+          <label><input type="checkbox" value="Теория" /> Теория</label>
+          <label><input type="checkbox" value="SQL задача" /> SQL</label>
+          <label><input type="checkbox" value="Что выведет код" /> Код</label>
+        </fieldset>
+        <fieldset id="interviewHasCode" class="check-group">
+          <legend>Код</legend>
+          <label><input type="checkbox" value="yes" /> С кодом</label>
+          <label><input type="checkbox" value="no" /> Без кода</label>
+        </fieldset>
+      </div>
+
+      <div class="filters theory-filters hidden" id="theoryFilters">
+        <input id="theorySearch" type="search" placeholder="Поиск по теории" autocomplete="off" />
+        <fieldset id="theoryTopic" class="check-group">
+          <legend>Темы</legend>
+          <label><input type="checkbox" value="C#" /> C#</label>
+          <label><input type="checkbox" value="Базы данных" /> Базы данных</label>
+          <label><input type="checkbox" value="Архитектура" /> Архитектура</label>
+          <label><input type="checkbox" value="Паттерны проектирования" /> Паттерны</label>
+        </fieldset>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside>
+      <div class="side-title">Навигация</div>
+      <div id="stats" class="stats"></div>
+      <div class="actions" id="bankActions">
+        <button id="expandAll" type="button">Открыть все</button>
+        <button id="collapseAll" type="button">Закрыть все</button>
+        <button id="randomQuestion" type="button">Случайный вопрос</button>
+      </div>
+      <div class="actions hidden" id="interviewActions">
+        <button id="startInterview" type="button">Начать 20 вопросов</button>
+        <button id="restartInterview" type="button">Перезапустить</button>
+      </div>
+      <div class="actions hidden" id="theoryActions">
+        <button id="showTheoryList" type="button">Все материалы</button>
+      </div>
+    </aside>
+
+    <section id="bankView" class="list">
+      <div class="empty">Загрузка вопросов...</div>
+    </section>
+
+    <section id="interviewView" class="interview hidden">
+      <div class="interview-panel">
+        <div class="interview-top">
+          <div>
+            <div class="muted">Вопрос <span id="interviewCurrent">0</span> из <span id="interviewTotal">20</span></div>
+            <h2 id="interviewQuestion">Нажмите “Начать 20 вопросов”</h2>
+            <div id="interviewMedia"></div>
+          </div>
+          <div class="score">
+            <strong id="interviewCorrect">0</strong>
+            <span>правильно</span>
+          </div>
+        </div>
+
+        <div class="progress" aria-label="Прогресс собеседования">
+          <div id="interviewProgress" class="progress-bar"></div>
+        </div>
+
+        <div id="interviewBadges" class="badges interview-badges"></div>
+
+        <div id="interviewAnswer" class="answer interview-answer hidden"></div>
+
+        <div class="interview-controls">
+          <button id="showInterviewAnswer" type="button">Показать ответ</button>
+          <button id="markWrong" type="button">Ответил неправильно</button>
+          <button id="markRight" type="button">Ответил правильно</button>
+        </div>
+      </div>
+
+      <div id="interviewResult" class="result hidden"></div>
+    </section>
+
+    <section id="theoryView" class="theory hidden">
+      <div class="empty">Загрузка теории...</div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("error", function (event) {
+      var target = event.target;
+      if (target && target.tagName === "SCRIPT") {
+        var box = document.getElementById("bankView");
+        if (box) {
+          box.innerHTML = '<div class="empty">Не загрузился файл: ' + target.getAttribute("src") + '</div>';
+        }
+      }
+    }, true);
+  </script>
+  <script src="./qa-theory.js"></script>
+  <script src="./qa-data.js"></script>
+  <script src="./qa-app.js"></script>
+</body>
+</html>

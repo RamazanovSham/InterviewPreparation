@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="title desc">
+  <title id="title">Interface and abstract class comparison</title>
+  <desc id="desc">Diagram showing interface as a contract and abstract class as a shared base implementation.</desc>
+  <rect width="980" height="420" fill="#ffffff"/>
+  <text x="52" y="58" fill="#172033" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Interface vs abstract class</text>
+  <rect x="52" y="94" width="402" height="270" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="526" y="94" width="402" height="270" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+  <text x="92" y="142" fill="#1d4ed8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Interface</text>
+  <text x="566" y="142" fill="#c2410c" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Abstract class</text>
+  <rect x="96" y="178" width="136" height="56" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="123" y="213" fill="#172033" font-family="Consolas, monospace" font-size="18">IClock</text>
+  <rect x="276" y="178" width="136" height="56" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="302" y="213" fill="#172033" font-family="Consolas, monospace" font-size="18">ILogger</text>
+  <rect x="168" y="276" width="172" height="56" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="196" y="311" fill="#172033" font-family="Segoe UI, Arial, sans-serif" font-size="18">many roles</text>
+  <path d="M164 234v42" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M344 234v42" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M164 264c0 22 180 22 180 0" stroke="#2563eb" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <rect x="572" y="178" width="306" height="64" rx="8" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="634" y="217" fill="#172033" font-family="Consolas, monospace" font-size="19">abstract Entity</text>
+  <rect x="612" y="282" width="226" height="56" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+  <text x="641" y="317" fill="#172033" font-family="Segoe UI, Arial, sans-serif" font-size="18">shared state and code</text>
+  <path d="M725 242v40" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M711 268l14 18 14-18" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="388" fill="#475467" font-family="Segoe UI, Arial, sans-serif" font-size="18">Use for capabilities and contracts.</text>
+  <text x="566" y="388" fill="#475467" font-family="Segoe UI, Arial, sans-serif" font-size="18">Use for one shared base model.</text>
+</svg>
