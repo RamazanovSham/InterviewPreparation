@@ -405,6 +405,31 @@
       padding-left: 20px;
     }
 
+    .answer-table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+    }
+
+    .answer-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .answer-table th,
+    .answer-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .answer-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+
     .inner-spoiler {
       margin-top: 12px;
       border: 1px solid var(--line);
@@ -777,7 +802,64 @@
 
     @media (max-width: 560px) {
       .wrap { padding: 12px; }
-      .filters { grid-template-columns: 1fr; }
+      header .wrap {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      header .meta,
+      header .counter {
+        display: none;
+      }
+
+      header h1 {
+        font-size: 18px;
+      }
+
+      header .topbar {
+        gap: 8px;
+      }
+
+      header .tabs {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+
+      header .tabs button {
+        flex: 1 1 auto;
+        min-height: 34px;
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+
+      header .filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      header .filters input[type="search"] {
+        grid-column: 1 / -1;
+        min-height: 34px;
+        padding: 6px 9px;
+      }
+
+      header .check-group {
+        min-height: 34px;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      header .check-group label {
+        min-height: 21px;
+        padding: 1px 5px;
+        font-size: 11px;
+      }
+
+      header .check-group legend {
+        font-size: 10px;
+      }
+
       .q-head { grid-template-columns: 1fr; }
       .badges { justify-content: flex-start; }
       summary { padding: 12px; }

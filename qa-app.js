@@ -231,13 +231,48 @@
       '</div>';
   }
 
+  function renderAnswerPart(part) {
+    if (part && part.type === "table") return renderAnswerTable(part);
+    return "<p>" + escapeHtml(part) + "</p>";
+  }
+
+  function renderAnswerTable(table) {
+    var headers = table.headers || [];
+    var rows = table.rows || [];
+    var html = '<div class="answer-table-wrap"><table class="answer-table">';
+
+    if (headers.length) {
+      html += "<thead><tr>";
+      for (var h = 0; h < headers.length; h++) html += "<th>" + escapeHtml(headers[h]) + "</th>";
+      html += "</tr></thead>";
+    }
+
+    html += "<tbody>";
+    for (var r = 0; r < rows.length; r++) {
+      html += "<tr>";
+      var cells = rows[r] || [];
+      for (var c = 0; c < cells.length; c++) html += "<td>" + escapeHtml(cells[c]) + "</td>";
+      html += "</tr>";
+    }
+    html += "</tbody></table></div>";
+    return html;
+  }
+
+  function answerText(part) {
+    if (!part || part.type !== "table") return String(part || "");
+    var rows = part.rows || [];
+    return [part.headers || []].concat(rows).map(function (row) {
+      return row.join(" ");
+    }).join(" ");
+  }
+
   function renderAnswer(item) {
     var html = "";
     if (questionType(item) === "Что выведет код") {
       if (item.code) html += renderCode(item.code);
       html += '<details class="inner-spoiler"><summary>Показать ответ</summary><div class="inner-answer">';
       for (var j = 0; j < item.a.length; j++) {
-        html += "<p>" + escapeHtml(item.a[j]) + "</p>";
+        html += renderAnswerPart(item.a[j]);
       }
       html += renderAnswerMedia(item);
       html += "</div></details>";
@@ -245,7 +280,7 @@
     }
 
     for (var i = 0; i < item.a.length; i++) {
-      html += "<p>" + escapeHtml(item.a[i]) + "</p>";
+      html += renderAnswerPart(item.a[i]);
     }
     html += renderAnswerMedia(item);
     if (item.code) html += renderCode(item.code);
@@ -259,7 +294,7 @@
       item.level,
       questionType(item),
       normalizedTags(item).join(" "),
-      item.a.join(" "),
+      item.a.map(answerText).join(" "),
       item.code || "",
       (item.theoryIds || []).map(function (id) {
         var article = theoryById(id);
@@ -291,6 +326,12 @@
     var typeValues = checkedValues(controls.questionType);
     var codeValues = checkedValues(controls.hasCode);
     var hasCode = Boolean(item.code);
+    var popularSelected = typeValues.indexOf("Популярное") !== -1;
+    var regularTypeValues = typeValues.filter(function (value) {
+      return value !== "Популярное";
+    });
+    var typeOk = (!regularTypeValues.length || matchesAny(regularTypeValues, questionType(item))) &&
+      (!popularSelected || isPopular(item));
     var codeOk = !codeValues.length ||
       (hasCode && codeValues.indexOf("yes") !== -1) ||
       (!hasCode && codeValues.indexOf("no") !== -1);
@@ -298,7 +339,7 @@
     return (!term || fullText(item).indexOf(term) !== -1) &&
       matchesAny(topicValues, item.topic) &&
       matchesAny(levelValues, item.level) &&
-      matchesAny(typeValues, questionType(item)) &&
+      typeOk &&
       codeOk;
   }
 
